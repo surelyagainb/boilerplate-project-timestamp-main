@@ -4,6 +4,7 @@
 // init project
 var express = require('express');
 var app = express();
+app.set('etag', false);   // no ETag -> no 304 revalidation of stale bodies
 
 // enable CORS (https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)
 // so that your API is remotely testable by FCC 
@@ -28,7 +29,11 @@ app.get("/api/hello", function (req, res) {
 
 // Timestamp Microservice endpoint
 app.get("/api/:date?", function (req, res) {
-  res.set("Cache-Control", "no-store");   // never reuse an old response
+  res.set({
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+    "Pragma": "no-cache",
+    "Expires": "0"
+  });
   const { date } = req.params;
   let d;
 
