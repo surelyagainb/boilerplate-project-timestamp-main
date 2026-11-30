@@ -28,6 +28,7 @@ app.get("/api/hello", function (req, res) {
 
 // Timestamp Microservice endpoint
 app.get("/api/:date?", function (req, res) {
+  res.set("Cache-Control", "no-store");   // never reuse an old response
   const { date } = req.params;
   let d;
 
